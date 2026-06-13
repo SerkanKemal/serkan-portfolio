@@ -13,6 +13,14 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-mark">
+      <div class="intro-cube"><span>SK</span><span>CODE</span><span>BUILD</span><span>SECURE</span><span>01</span><span>07</span></div>
+      <div class="intro-ring"></div>
+      <div class="intro-ring second"></div>
+    </div>
+    <p><span>Serkan Kemal</span><b></b><small>Portfolio / 2026</small></p>
+  </div>
   <div class="noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="logo" href="#home" aria-label="Начало">
@@ -47,16 +55,21 @@
           <a class="button ghost" href="mailto:serkankemal94@gmail.com"><span data-i18n="startProject">Започни проект</span></a>
         </div>
       </div>
-      <div class="hero-console reveal" aria-label="Профил на разработчика">
-        <div class="console-top"><span></span><span></span><span></span><small>serkan.profile</small></div>
-        <div class="console-content">
-          <p><i>const</i> developer = {</p>
-          <p>&nbsp;&nbsp;name: <b>"Serkan Kemal"</b>,</p>
-          <p>&nbsp;&nbsp;location: <b>"Varna, BG"</b>,</p>
-          <p>&nbsp;&nbsp;focus: [<b>"web"</b>, <b>"security"</b>, <b>"hardware"</b>],</p>
-          <p>&nbsp;&nbsp;available: <strong>true</strong></p>
-          <p>};</p>
-          <div class="console-status"><span></span><span data-i18n="available">Отворен за нови проекти</span></div>
+      <div class="hero-spatial reveal" id="heroSpatial" aria-label="Интерактивна 3D сцена">
+        <div class="spatial-ring ring-a"></div><div class="spatial-ring ring-b"></div><div class="spatial-ring ring-c"></div>
+        <div class="core-cube" aria-hidden="true"><span>SK</span><span>WEB</span><span>NODE</span><span>SQL</span><span>01</span><span>07</span></div>
+        <span class="spatial-label label-one">CYBER SECURITY</span><span class="spatial-label label-two">FULL STACK</span><span class="spatial-label label-three">HARDWARE</span>
+        <div class="hero-console" aria-label="Профил на разработчика">
+          <div class="console-top"><span></span><span></span><span></span><small>serkan.profile</small></div>
+          <div class="console-content">
+            <p><i>const</i> developer = {</p>
+            <p>&nbsp;&nbsp;name: <b>"Serkan Kemal"</b>,</p>
+            <p>&nbsp;&nbsp;location: <b>"Varna, BG"</b>,</p>
+            <p>&nbsp;&nbsp;focus: [<b>"web"</b>, <b>"security"</b>, <b>"hardware"</b>],</p>
+            <p>&nbsp;&nbsp;available: <strong>true</strong></p>
+            <p>};</p>
+            <div class="console-status"><span></span><span data-i18n="available">Отворен за нови проекти</span></div>
+          </div>
         </div>
       </div>
       <a class="scroll-cue" href="#about"><span data-i18n="scroll">Разгледай</span><b>↓</b></a>
@@ -66,6 +79,25 @@
       <div>
         <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Node.js</span><i>✦</i><span>MySQL</span><i>✦</i><span>Python</span><i>✦</i><span>C++</span><i>✦</i><span>Arduino</span><i>✦</i>
         <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Node.js</span><i>✦</i><span>MySQL</span><i>✦</i><span>Python</span><i>✦</i><span>C++</span><i>✦</i><span>Arduino</span><i>✦</i>
+      </div>
+    </section>
+
+    <section class="scroll-story" id="story">
+      <div class="story-sticky">
+        <div class="story-copy">
+          <p class="eyebrow"><span></span><span data-i18n="storyEyebrow">Една идея. Цяла система.</span></p>
+          <h2><span data-i18n="storyTitleOne">От първия пиксел</span><em data-i18n="storyTitleTwo">до реалното действие.</em></h2>
+          <p data-i18n="storyText">Скролът разкрива начина, по който свързвам интерфейс, логика, данни и хардуер в един работещ продукт.</p>
+          <div class="story-progress"><span></span></div>
+        </div>
+        <div class="story-stage" aria-hidden="true">
+          <div class="story-orbit"></div>
+          <article class="story-card card-interface"><small>01 / INTERFACE</small><strong>UI</strong><span>Clarity + Motion</span></article>
+          <article class="story-card card-logic"><small>02 / LOGIC</small><strong>{ }</strong><span>Node + APIs</span></article>
+          <article class="story-card card-data"><small>03 / DATA</small><strong>DB</strong><span>MySQL + Cloud</span></article>
+          <article class="story-card card-device"><small>04 / DEVICE</small><strong>IO</strong><span>Hardware + Print</span></article>
+          <div class="story-core"><span>BUILD</span></div>
+        </div>
       </div>
     </section>
 
@@ -106,16 +138,16 @@
         <p data-i18n="servicesIntro">Практични решения за малки бизнеси, предприемачи и интересни технически предизвикателства.</p>
       </div>
       <div class="service-grid">
-        <article class="service-card reveal"><b>01</b><div class="service-icon">↗</div><h3 data-i18n="serviceWebTitle">Уебсайтове и приложения</h3><p data-i18n="serviceWebText">Бързи, адаптивни и запомнящи се сайтове, които представят бизнеса и вършат реална работа.</p><span>HTML · CSS · JavaScript · Node.js</span></article>
-        <article class="service-card reveal"><b>02</b><div class="service-icon">⌘</div><h3 data-i18n="serviceSystemTitle">Системи за бизнеса</h3><p data-i18n="serviceSystemText">Онлайн поръчки, профили, админ панели, плащания, бази данни и автоматизация.</p><span>Express · MySQL · Stripe · APIs</span></article>
-        <article class="service-card reveal"><b>03</b><div class="service-icon">◫</div><h3 data-i18n="serviceHardwareTitle">Софтуер и хардуер</h3><p data-i18n="serviceHardwareText">Свързване на софтуер с устройства, сензори и практични Arduino прототипи.</p><span>Python · C/C++ · Arduino</span></article>
+        <article class="service-card reveal" data-tilt><b>01</b><div class="service-icon">↗</div><h3 data-i18n="serviceWebTitle">Уебсайтове и приложения</h3><p data-i18n="serviceWebText">Бързи, адаптивни и запомнящи се сайтове, които представят бизнеса и вършат реална работа.</p><span>HTML · CSS · JavaScript · Node.js</span></article>
+        <article class="service-card reveal" data-tilt><b>02</b><div class="service-icon">⌘</div><h3 data-i18n="serviceSystemTitle">Системи за бизнеса</h3><p data-i18n="serviceSystemText">Онлайн поръчки, профили, админ панели, плащания, бази данни и автоматизация.</p><span>Express · MySQL · Stripe · APIs</span></article>
+        <article class="service-card reveal" data-tilt><b>03</b><div class="service-icon">◫</div><h3 data-i18n="serviceHardwareTitle">Софтуер и хардуер</h3><p data-i18n="serviceHardwareText">Свързване на софтуер с устройства, сензори и практични Arduino прототипи.</p><span>Python · C/C++ · Arduino</span></article>
       </div>
     </section>
 
     <section class="section work" id="work">
       <div class="section-tag reveal"><span>03</span><span data-i18n="workTag">Избран проект</span></div>
       <article class="featured-project reveal">
-        <div class="project-visual">
+        <div class="project-visual" data-tilt>
           <img src="assets/burger-diana-signboard.webp" alt="Burger Bar and Bagel Diana">
           <div class="project-phone"><img src="assets/burger-diana-trio.webp" alt="Меню на Burger Bar Diana"></div>
           <span class="live-badge"><i></i><span data-i18n="liveProject">Работи онлайн</span></span>

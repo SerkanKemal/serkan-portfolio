@@ -10,6 +10,10 @@ const translations={
   }
 };
 
+Object.assign(translations.bg,{storyEyebrow:'Една идея. Цяла система.',storyTitleOne:'От първия пиксел',storyTitleTwo:'до реалното действие.',storyText:'Скролът разкрива начина, по който свързвам интерфейс, логика, данни и хардуер в един работещ продукт.'});
+Object.assign(translations.en,{storyEyebrow:'One idea. A complete system.',storyTitleOne:'From the first pixel',storyTitleTwo:'to real-world action.',storyText:'Scroll reveals how I connect interface, logic, data and hardware into one working product.'});
+Object.assign(translations.tr,{storyEyebrow:'Tek fikir. Eksiksiz sistem.',storyTitleOne:'İlk pikselden',storyTitleTwo:'gerçek dünyadaki eyleme.',storyText:'Kaydırma, arayüzü, mantığı, veriyi ve donanımı çalışan tek bir üründe nasıl birleştirdiğimi gösterir.'});
+
 const header=document.querySelector('.site-header');
 const menu=document.querySelector('.site-nav');
 const menuToggle=document.querySelector('.menu-toggle');
@@ -42,6 +46,16 @@ menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
 
 window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>30),{passive:true});
 
+const intro=document.querySelector('#intro');
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(intro){
+  if(reducedMotion||sessionStorage.getItem('portfolio-intro-seen')) intro.remove();
+  else setTimeout(()=>{
+    intro.classList.add('done');
+    sessionStorage.setItem('portfolio-intro-seen','true');
+  },1800);
+}
+
 const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
     if(entry.isIntersecting){
@@ -57,5 +71,51 @@ document.querySelectorAll('[data-skill-filter]').forEach(button=>button.addEvent
   document.querySelectorAll('[data-skill-filter]').forEach(item=>item.classList.toggle('active',item===button));
   document.querySelectorAll('[data-skill]').forEach(skill=>skill.classList.toggle('hidden',filter!=='all'&&skill.dataset.skill!==filter));
 }));
+
+const clamp=(value,min,max)=>Math.min(Math.max(value,min),max);
+const story=document.querySelector('.scroll-story');
+let animationFrame;
+
+function updateMotion(){
+  animationFrame=null;
+  if(story&&!reducedMotion){
+    const rect=story.getBoundingClientRect();
+    const progress=clamp(-rect.top/(rect.height-window.innerHeight),0,1);
+    story.style.setProperty('--story-progress',progress.toFixed(4));
+  }
+}
+
+window.addEventListener('scroll',()=>{
+  if(!animationFrame) animationFrame=requestAnimationFrame(updateMotion);
+},{passive:true});
+updateMotion();
+
+document.querySelectorAll('[data-tilt]').forEach(element=>{
+  element.addEventListener('pointermove',event=>{
+    if(reducedMotion||window.innerWidth<800) return;
+    const rect=element.getBoundingClientRect();
+    const x=(event.clientX-rect.left)/rect.width-.5;
+    const y=(event.clientY-rect.top)/rect.height-.5;
+    element.style.setProperty('--tilt-x',`${(-y*8).toFixed(2)}deg`);
+    element.style.setProperty('--tilt-y',`${(x*10).toFixed(2)}deg`);
+  });
+  element.addEventListener('pointerleave',()=>{
+    element.style.removeProperty('--tilt-x');
+    element.style.removeProperty('--tilt-y');
+  });
+});
+
+const heroSpatial=document.querySelector('#heroSpatial');
+heroSpatial?.addEventListener('pointermove',event=>{
+  if(reducedMotion||window.innerWidth<800) return;
+  const rect=heroSpatial.getBoundingClientRect();
+  const x=(event.clientX-rect.left)/rect.width-.5;
+  const y=(event.clientY-rect.top)/rect.height-.5;
+  const consoleCard=heroSpatial.querySelector('.hero-console');
+  consoleCard.style.transform=`translate3d(${(-4+x*5).toFixed(2)}%,${(12+y*5).toFixed(2)}%,60px) rotateY(${(-8+x*12).toFixed(2)}deg) rotateX(${(4-y*10).toFixed(2)}deg)`;
+});
+heroSpatial?.addEventListener('pointerleave',()=>{
+  heroSpatial.querySelector('.hero-console').style.removeProperty('transform');
+});
 
 document.querySelector('#year').textContent=new Date().getFullYear();
